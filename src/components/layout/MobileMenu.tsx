@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Mail, Phone, X } from "lucide-react";
 import { InstagramIcon, WhatsappIcon } from "@/components/ui/icons";
@@ -27,6 +27,18 @@ export function MobileMenu({ open, onClose, locale }: MobileMenuProps) {
     () => true,
     () => false
   );
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Separato dall'effect qui sotto perché dipende solo da `open`: `onClose`
+  // cambia a ogni render del genitore e ruberebbe il focus a menu aperto.
+  useEffect(() => {
+    if (!open) return;
+    const trigger = document.activeElement;
+    closeButtonRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -50,6 +62,7 @@ export function MobileMenu({ open, onClose, locale }: MobileMenuProps) {
   return createPortal(
     <div
       aria-hidden={!open}
+      inert={!open}
       className={`fixed inset-0 z-[60] ${open ? "" : "pointer-events-none"}`}
     >
       <div
@@ -63,8 +76,8 @@ export function MobileMenu({ open, onClose, locale }: MobileMenuProps) {
         role="dialog"
         aria-modal="true"
         aria-label={content.ui.navMenuLabel}
-        className={`absolute inset-y-0 left-0 flex h-full w-[86%] max-w-sm flex-col bg-cream text-ink shadow-2xl transition-transform duration-300 ease-out ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`absolute inset-y-0 left-0 flex h-full w-[86%] max-w-sm flex-col bg-cream text-ink transition-[translate,box-shadow] duration-300 ease-out ${
+          open ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         }`}
       >
         {/* X sola in alto, il nome della struttura sulla riga sotto: stesso
@@ -72,6 +85,7 @@ export function MobileMenu({ open, onClose, locale }: MobileMenuProps) {
             affiancati sulla stessa riga. */}
         <div className="px-8 pt-8">
           <button
+            ref={closeButtonRef}
             type="button"
             aria-label={content.ui.closeMenu}
             onClick={onClose}

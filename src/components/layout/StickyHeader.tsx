@@ -76,16 +76,18 @@ export function StickyHeader({ locale }: StickyHeaderProps) {
 
   return (
     <header
+      inert={!isVisible}
       className={`fixed inset-x-0 top-0 z-50 border-b border-stone-light bg-cream/95 backdrop-blur-sm transition-transform duration-300 ${
         isVisible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="flex items-center justify-between gap-1 px-4 py-4 sm:gap-4 sm:px-10 lg:px-14">
-        {/* Sotto md hamburger e switch lingua stanno a sinistra, come nella
+      <div className="flex items-center justify-between gap-1 px-4 py-4 max-[374px]:px-3 sm:gap-4 sm:px-10 lg:px-14">
+        {/* Sotto xl hamburger e switch lingua stanno a sinistra, come nella
             Hero: stesso lato da cui entra il drawer condiviso (`MobileMenu`).
-            Da md in su sono nascosti e il logo torna a essere il primo
-            elemento della riga. */}
-        <div className="flex shrink-0 items-center gap-2 md:hidden">
+            Da xl in su sono nascosti e il logo torna a essere il primo
+            elemento della riga. La soglia è xl e non md perché le sei voci
+            più la CTA occupano ~1250px: prima la CTA usciva dallo schermo. */}
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
           <button
             type="button"
             aria-label={content.ui.openMenu}
@@ -105,13 +107,13 @@ export function StickyHeader({ locale }: StickyHeaderProps) {
             verticale con hamburger e CTA. */}
         <Link
           href={localizeHref("/", locale)}
-          className="whitespace-nowrap font-brand text-base tracking-[0.08em] text-ink uppercase sm:text-lg sm:tracking-[0.1em]"
+          className="whitespace-nowrap font-brand text-base tracking-[0.08em] text-ink uppercase max-[374px]:text-[0.8rem] max-[374px]:tracking-[0.02em] sm:text-lg sm:tracking-[0.1em]"
         >
           {content.name}
         </Link>
 
         <div className="flex items-center gap-6 lg:gap-8">
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-8">
             {content.navLinks.map((link) => (
               <li key={link.href}>
                 <NavLink
@@ -124,7 +126,7 @@ export function StickyHeader({ locale }: StickyHeaderProps) {
             ))}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <LanguageSwitcher locale={locale} />
           </div>
 

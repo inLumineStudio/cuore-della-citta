@@ -4,7 +4,7 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { getContent } from "@/lib/content";
 import { positionImageSrc, showFullNav } from "@/lib/content.shared";
-import type { Locale } from "@/lib/i18n";
+import { localizeHref, type Locale } from "@/lib/i18n";
 
 type LocationTeaserProps = {
   locale: Locale;
@@ -63,7 +63,7 @@ export function LocationTeaser({ locale }: LocationTeaserProps) {
           <Reveal delayMs={160}>
             {showFullNav ? (
               <a
-                href={positionTeaser.ctaHref}
+                href={localizeHref(positionTeaser.ctaHref, locale)}
                 className="group mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold tracking-wide text-ink uppercase transition-colors hover:text-terracotta"
               >
                 {positionTeaser.cta}

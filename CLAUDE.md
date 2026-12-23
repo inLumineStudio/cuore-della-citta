@@ -7,7 +7,7 @@ su codice custom (nessun template), come da preventivo del 22 luglio
 > Questo progetto usa **Next.js 16**, che ha breaking change rilevanti rispetto
 > alle versioni precedenti (Turbopack di default, API async, ecc). Prima di
 > introdurre pattern non presenti in questo repo, controlla
-> `node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md` e
+> `node_modules/next/dist/docs/app/guides/upgrading/version-16.md` e
 > `AGENTS.md`.
 
 ## Stack
@@ -122,6 +122,14 @@ Entrambe le CTA "Prenota ora" sono **sempre piene** (`bg-terracotta` +
 `text-cream`, hover `terracotta-dark`): la variante outline provata in
 precedenza si perdeva sul crema dello header e sul gradiente della barra promo.
 
+**La nav completa compare da `xl`** (1280px), non più da `md` (23 dicembre
+2026): le sei voci più la CTA occupano circa 1250px, quindi su tablet "Prenota
+ora" usciva dallo schermo. Sotto `xl` ci sono hamburger e switch lingua. Le
+voci sono `whitespace-nowrap` con `gap-5` (`gap-8` da `2xl`): aggiungendo o
+allungando una voce va rimisurata la riga a 1280px **con la barra di
+scorrimento visibile**, in italiano. Sotto i 375px logo e margini si riducono
+(`max-[374px]:`). Quando è nascosto, l'header è `inert`.
+
 ### Scroll orizzontale della home (solo desktop)
 
 Da `lg:` in su la home, **dopo la Hero**, scorre in orizzontale: la rotellina
@@ -140,10 +148,14 @@ ScrollTrigger; qui è riprodotta in JS puro, senza dipendenze aggiuntive):
   uno allunga automaticamente la corsa (`travel` è calcolato da
   `track.scrollWidth`), non serve toccare `HorizontalScroller`.
 - **Vincolo per chi aggiunge pannelli**: la track sta dentro un contenitore
-  `lg:overflow-hidden`, quindi il contenuto che sfora i `100dvh` viene
+  `lg:overflow-clip`, quindi il contenuto che sfora i `100dvh` viene
   **tagliato**, non reso scrollabile. Un pannello va progettato per stare
   nell'altezza del viewport anche nel suo stato "più alto" (vedi la FAQ, che
   con la risposta più lunga aperta arriva a ~540px su 720 di viewport).
+- **`clip`, non `hidden`**: un contenitore `hidden` resta scorribile dal
+  browser, che con Tab su un pannello fuori vista lo spostava da solo e
+  lasciava i pannelli disallineati. Ora `onFocusIn` porta la pagina al
+  pannello che contiene l'elemento (solo focus da tastiera).
 - La Hero **non** fa parte della track: resta una schermata verticale
   normale, e lo scroll orizzontale inizia subito dopo.
 - Sotto `lg` l'effetto è completamente disattivato (altezza forzata e
@@ -253,9 +265,9 @@ incoerente fra piattaforme). Il link punta ad `alternateLocalePath(pathname,
 locale)` — l'equivalente della pagina corrente nell'altra lingua, non sempre
 l'homepage. Montato **due volte**: accanto all'hamburger della `Hero` (visibile
 a ogni larghezza, stesso trattamento dell'hamburger stesso) e accanto
-all'hamburger/nav dello `StickyHeader` (una copia in `md:hidden` accanto
-all'hamburger, una in `hidden md:block` vicino alla nav desktop — necessario
-perché l'hamburger dello `StickyHeader` sparisce da `md` in su, ma lo switch
+all'hamburger/nav dello `StickyHeader` (una copia in `xl:hidden` accanto
+all'hamburger, una in `hidden xl:block` vicino alla nav desktop — necessario
+perché l'hamburger dello `StickyHeader` sparisce da `xl` in su, ma lo switch
 deve restare raggiungibile a ogni larghezza).
 
 ### SEO bilingue
@@ -538,8 +550,8 @@ Il drawer **entra da sinistra** (`left-0`, chiuso a `-translate-x-full`). Per
 questo l'hamburger è a sinistra **sia nella Hero sia nello `StickyHeader`**:
 un trigger a destra con un drawer che entra da sinistra sarebbe un disallineamento
 percepibile a ogni apertura. Nello `StickyHeader` l'hamburger è il primo figlio
-della riga (prima del logo) solo per effetto del suo stesso `md:hidden`: da
-`md` in su sparisce e il logo torna a essere il primo elemento visibile,
+della riga (prima del logo) solo per effetto del suo stesso `xl:hidden`: da
+`xl` in su sparisce e il logo torna a essere il primo elemento visibile,
 esattamente come prima di questo cambio.
 
 **Intestazione del pannello** (riferimento scelto dal cliente: il drawer di
@@ -680,6 +692,14 @@ Totale attuale: **17 foto**.
   obbligatorio su `GalleryImage`, mostrata in overlay al passaggio del mouse
   e sotto la foto nel lightbox — tolta su richiesta esplicita del cliente
   ("non serve"). Solo `alt` resta, per accessibilità, mai mostrato a schermo.
+- **Miniature** (23 dicembre 2026): la griglia carica
+  `public/images/gallery/thumbs/<stesso nome>.webp` (720px, WebP q82, da 5,1 MB
+  a 0,8 MB in tutto) tramite `galleryThumbSrc()`; l'originale si scarica solo
+  aprendo la foto. **Ogni nuova foto ha bisogno della sua miniatura**,
+  altrimenti in griglia risulta rotta.
+- **Tastiera e lightbox**: Esc chiude, le frecce cambiano foto, lo scroll della
+  pagina è bloccato e il focus torna alla foto di partenza. I tre pulsanti
+  hanno `z-10`, senza il quale la foto copriva la freccia sinistra su mobile.
 - **Lightbox** (riusato dalla versione precedente, mai smontato con il resto
   del componente): overlay scuro a piena pagina, frecce prev/next che
   ciclano con il modulo (`% galleryImages.length`), chiusura in due modi
@@ -1459,6 +1479,18 @@ nome del profilo WhatsApp Business della proprietaria. Nessun parametro di
 `wa.me` può cambiarlo.
 
 ## Convenzioni di sviluppo
+
+- **Link interni sempre con `localizeHref(href, locale)`**, anche quelli presi da
+  `content.*.ts` (`ctaHref`): i percorsi lì sono neutri, e senza la funzione le
+  pagine inglesi rimandavano a quelle italiane.
+- I pannelli chiusi (`MobileMenu`, `StickyHeader` nascosto) sono `inert`: fuori
+  vista non basta, resterebbero raggiungibili con Tab.
+- `Container` ha già il suo `max-w-6xl`: per un testo più stretto serve un
+  `div` interno, un `max-w-*` passato via `className` non vince.
+- Variante Tailwind `short:` (`globals.css`, altezza fino a 480px): telefoni in
+  orizzontale, usata nella Hero.
+- I due root layout hanno `revalidate = 86400`: le pagine statiche si
+  rigenerano una volta al giorno, così l'anno nel footer si aggiorna da solo.
 
 - Componenti server di default; `"use client"` solo dove serve interattività
   (`StickyHeader` per il menu mobile e lo scroll-detection, `Hero` per il

@@ -10,7 +10,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { getContent } from "@/lib/content";
 import { heroImageSrc } from "@/lib/content.shared";
 import { whatsappHref } from "@/lib/contact";
-import type { Locale } from "@/lib/i18n";
+import { localizeHref, type Locale } from "@/lib/i18n";
 
 type HeroProps = {
   locale: Locale;
@@ -112,14 +112,14 @@ export function Hero({
           riferimento Six Senses. Sotto md cade solo il claim (in maiuscolo,
           già ridondante con il sottotitolo); il sottotitolo resta anche su
           mobile, a corpo ridotto. */}
-      <div className="relative z-10 flex min-h-dvh w-full flex-col items-center justify-center gap-7 px-8 text-center md:gap-9">
+      <div className="relative z-10 flex min-h-dvh w-full flex-col items-center justify-center gap-7 px-8 text-center md:gap-9 short:gap-4 short:pt-16 short:pb-6">
         {/* Wordmark e località sono una coppia: gap breve tra loro, respiro
             maggiore verso claim e sottotitolo. */}
         <div className="flex flex-col items-center gap-3">
           <Wordmark>
             <Link
-              href="/"
-              className="block font-wordmark text-4xl leading-[1.05] text-hero-ivory drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] md:text-6xl lg:text-7xl"
+              href={localizeHref("/", locale)}
+              className="block font-wordmark text-4xl leading-[1.05] text-hero-ivory drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] md:text-6xl lg:text-7xl short:text-4xl"
             >
               {content.name}
             </Link>
@@ -157,7 +157,7 @@ export function Hero({
             decorativo, quindi fuori dall'albero di accessibilità. */}
         <span
           aria-hidden
-          className="absolute bottom-10 flex animate-bounce flex-col items-center text-hero-ivory motion-reduce:animate-none"
+          className="absolute bottom-10 flex short:hidden animate-bounce flex-col items-center text-hero-ivory motion-reduce:animate-none"
         >
           <ChevronDown className="h-5 w-5" strokeWidth={1.25} />
           <ChevronDown className="-mt-3.5 h-5 w-5 opacity-50" strokeWidth={1.25} />

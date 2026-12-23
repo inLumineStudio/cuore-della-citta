@@ -47,12 +47,27 @@ export function HorizontalScroller({ children }: { children: ReactNode }) {
       }
     }
 
+    // Tab su un elemento di un pannello fuori vista: si porta la pagina al
+    // punto in cui quel pannello è a schermo. Solo focus da tastiera, perché
+    // spostare la pagina durante un clic del mouse lo farebbe fallire.
+    function onFocusIn(event: FocusEvent) {
+      const target = event.target;
+      if (!mql.matches || !(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+      const rect = target.getBoundingClientRect();
+      if (rect.left >= 0 && rect.right <= window.innerWidth) return;
+      const panel = Array.from(track!.children).find((child) => child.contains(target));
+      if (!(panel instanceof HTMLElement)) return;
+      window.scrollTo({ top: start + Math.min(panel.offsetLeft, travel), behavior: "instant" });
+    }
+
     sync();
+    track.addEventListener("focusin", onFocusIn);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", sync);
     mql.addEventListener("change", sync);
 
     return () => {
+      track.removeEventListener("focusin", onFocusIn);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", sync);
       mql.removeEventListener("change", sync);
@@ -63,7 +78,10 @@ export function HorizontalScroller({ children }: { children: ReactNode }) {
 
   return (
     <div ref={wrapperRef} className="relative">
-      <div className="lg:sticky lg:top-0 lg:h-dvh lg:overflow-hidden">
+      {/* `clip` e non `hidden`: un contenitore `hidden` resta scorribile dal
+          browser, che al focus su un pannello fuori vista lo spostava da solo
+          e lasciava la track disallineata. */}
+      <div className="lg:sticky lg:top-0 lg:h-dvh lg:overflow-clip">
         <div
           ref={trackRef}
           className="flex flex-col lg:h-full lg:w-max lg:flex-row lg:will-change-transform"

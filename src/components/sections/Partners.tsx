@@ -86,7 +86,7 @@ export function Partners({ locale }: PartnersProps) {
                 {/* Filetti sulle card (ring), non sullo sfondo della griglia: con
                     un numero di partner non multiplo di 3, uno sfondo tinto
                     trasparirebbe nelle celle vuote dell'ultima riga. */}
-                <div className="grid grid-cols-1 sm:grid-cols-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   {tier.partners.map((partner) => (
                     <PartnerCard
                       key={partner.name}

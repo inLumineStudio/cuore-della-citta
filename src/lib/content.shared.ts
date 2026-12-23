@@ -202,6 +202,13 @@ export type Partner = {
   websiteUrl?: string;
 };
 
+// Miniatura (720px) per la griglia della galleria: stesso nome file, nella
+// sottocartella `thumbs`. L'originale si scarica solo aprendo la foto. Ogni
+// nuova foto in `gallery/` ha bisogno della sua miniatura.
+export function galleryThumbSrc(src: string): string {
+  return src.replace("/images/gallery/", "/images/gallery/thumbs/");
+}
+
 export type GalleryImage = {
   src?: string;
   alt: string;

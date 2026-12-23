@@ -4,7 +4,7 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { getContent } from "@/lib/content";
 import { homeIntroImageSrc, showFullNav } from "@/lib/content.shared";
-import type { Locale } from "@/lib/i18n";
+import { localizeHref, type Locale } from "@/lib/i18n";
 
 type HomeIntroProps = {
   locale: Locale;
@@ -56,7 +56,7 @@ export function HomeIntro({ locale }: HomeIntroProps) {
           <Reveal delayMs={100 + paragraphCount * 60}>
             {showFullNav ? (
               <a
-                href={homeIntro.ctaHref}
+                href={localizeHref(homeIntro.ctaHref, locale)}
                 className="group mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold tracking-wide text-ink uppercase transition-colors hover:text-terracotta"
               >
                 {homeIntro.cta}

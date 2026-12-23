@@ -3,7 +3,7 @@
 // in modo "shallow": se un segmento definisce il proprio `openGraph`, quello
 // intero sostituisce quello ereditato dal layout padre, campo per campo (non
 // c'è merge profondo) - vedi la sezione "Merging" della documentazione
-// ufficiale (node_modules/next/dist/docs/01-app/03-api-reference/04-functions/generate-metadata.md).
+// ufficiale (node_modules/next/dist/docs/app/api-reference/functions/generate-metadata.md).
 // Prima di questo helper ogni pagina che non dichiarava un proprio `openGraph`
 // ereditava quello dell'home (titolo, descrizione e URL sbagliati in ogni
 // preview social/WhatsApp) - verificato in modo empirico avviando il dev

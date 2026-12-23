@@ -19,24 +19,26 @@ export function About({ locale }: AboutProps) {
       <Hero {...pageHeroes.laDimora} locale={locale} descriptor="" subtitle="" showClaimOnMobile />
 
       <section className="py-24 sm:py-32">
-        <Container className="mx-auto flex max-w-3xl flex-col gap-10">
-          <Reveal className="flex flex-col gap-4">
-            <h2 className="text-balance font-display text-4xl leading-[1.1] text-ink sm:text-5xl">
-              {aboutPage.title}
-            </h2>
-            <p className="text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
-              {aboutPage.subtitle}
-            </p>
-          </Reveal>
+        <Container>
+          <div className="mx-auto flex max-w-3xl flex-col gap-10">
+            <Reveal className="flex flex-col gap-4">
+              <h2 className="text-balance font-display text-4xl leading-[1.1] text-ink sm:text-5xl">
+                {aboutPage.title}
+              </h2>
+              <p className="text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
+                {aboutPage.subtitle}
+              </p>
+            </Reveal>
 
-          <div className="flex flex-col gap-6">
-            {aboutPage.paragraphs.map((paragraph, index) => (
-              <Reveal key={paragraph} delayMs={index * 60}>
-                <p className="text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
-                  {paragraph}
-                </p>
-              </Reveal>
-            ))}
+            <div className="flex flex-col gap-6">
+              {aboutPage.paragraphs.map((paragraph, index) => (
+                <Reveal key={paragraph} delayMs={index * 60}>
+                  <p className="text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
+                    {paragraph}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

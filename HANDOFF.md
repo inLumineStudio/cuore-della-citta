@@ -210,12 +210,18 @@ dominio definitivo in `siteUrl` — vedi TODO 8. Dettagli in `CLAUDE.md` § SEO.
 le 12 route): struttura a posto; corretti `<h1>` identico su ogni pagina,
 meta description troppo corte, `lastmod` falso in sitemap, e Comfort/
 Galleria/Partner ora hanno una propria immagine di anteprima social (prima
-condividevano quella della camera). **Resta aperto il peso delle immagini**:
-la Galleria è ~5,4 MB e la home ~1,5 MB perché `images.unoptimized: true`
-serve i WebP così come sono. Le strade sono due: miniature più piccole per la
-griglia (il file grande solo nel lightbox) oppure riattivare l'ottimizzazione
-di `next/image`, che però dipende da dove è ospitato il sito (serve `sharp`
-sul server). Non toccato perché cambia la qualità visiva scelta (WebP q92).
+condividevano quella della camera). Il peso della Galleria è risolto dal 23
+dicembre 2026 con le miniature (griglia da 5,1 MB a 0,8 MB); la home resta a
+~1,5 MB perché `images.unoptimized: true` serve i WebP così come sono.
+
+**Giro di bug e responsive del 23 dicembre 2026** (16 pagine, da 320 a
+1920px): corretti "Prenota ora" fuori schermo su tablet, link della versione
+inglese verso pagine italiane, freccia sinistra coperta nel lightbox, ombra
+del menu chiuso sul bordo, pannelli della home spostati da Tab, menu chiusi
+raggiungibili da tastiera, testo di La Dimora troppo largo, griglia partner
+stretta su tablet, Hero sui telefoni in orizzontale, anno del footer. Next.js
+da 16.2.11 a 16.5.3 e `sharp` a 0.35.6 (`npm audit`: zero vulnerabilità).
+Non provato su Safari né su telefoni veri.
 
 > Il cliente ha chiesto di **potenziare la SEO ogni volta che si aggiungono
 > contenuti nuovi**, senza bisogno di richiederlo esplicitamente ogni volta

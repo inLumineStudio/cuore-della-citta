@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { getContent } from "@/lib/content";
+import { galleryThumbSrc } from "@/lib/content.shared";
 import type { Locale } from "@/lib/i18n";
 
 type GalleryProps = {
@@ -16,6 +17,35 @@ type GalleryProps = {
 export function Gallery({ locale }: GalleryProps) {
   const { galleryImages, ui } = getContent(locale);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const isOpen = activeIndex !== null;
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setActiveIndex(null);
+      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (step !== 0) {
+        setActiveIndex((current) =>
+          current === null ? null : (current + step + galleryImages.length) % galleryImages.length
+        );
+      }
+    }
+
+    const trigger = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+    };
+  }, [isOpen, galleryImages.length]);
 
   const showNext = () =>
     setActiveIndex((current) =>
@@ -52,7 +82,7 @@ export function Gallery({ locale }: GalleryProps) {
             >
               {image.src ? (
                 <Image
-                  src={image.src}
+                  src={galleryThumbSrc(image.src)}
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
@@ -75,13 +105,19 @@ export function Gallery({ locale }: GalleryProps) {
 
       {activeIndex !== null && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={ui.galleryTitle}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 px-4"
           onClick={() => setActiveIndex(null)}
         >
+          {/* `z-10` sui tre pulsanti: la foto è `relative` e viene dopo nel
+              DOM, quindi sugli schermi stretti copriva la freccia sinistra. */}
           <button
+            ref={closeButtonRef}
             type="button"
             aria-label={ui.galleryCloseLabel}
-            className="absolute top-6 right-6 text-cream"
+            className="absolute top-6 right-6 z-10 cursor-pointer rounded-full bg-ink/50 p-1 text-cream"
             onClick={() => setActiveIndex(null)}
           >
             <X className="h-7 w-7" />
@@ -90,7 +126,7 @@ export function Gallery({ locale }: GalleryProps) {
           <button
             type="button"
             aria-label={ui.galleryPrevLabel}
-            className="absolute left-4 sm:left-8 text-cream"
+            className="absolute left-4 z-10 cursor-pointer rounded-full bg-ink/50 p-1 text-cream sm:left-8"
             onClick={(event) => {
               event.stopPropagation();
               showPrev();
@@ -119,7 +155,7 @@ export function Gallery({ locale }: GalleryProps) {
           <button
             type="button"
             aria-label={ui.galleryNextLabel}
-            className="absolute right-4 sm:right-8 text-cream"
+            className="absolute right-4 z-10 cursor-pointer rounded-full bg-ink/50 p-1 text-cream sm:right-8"
             onClick={(event) => {
               event.stopPropagation();
               showNext();

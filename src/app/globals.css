@@ -15,6 +15,9 @@
   --color-hero-sand: #eadbc8;
 }
 
+/* Telefoni in orizzontale: lì la Hero ha meno di 480px di altezza. */
+@custom-variant short (@media (max-height: 480px));
+
 @theme inline {
   --color-cream: var(--color-cream);
   --color-cream-soft: var(--color-cream-soft);
