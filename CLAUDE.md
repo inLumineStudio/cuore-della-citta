@@ -1424,9 +1424,7 @@ reso da `components/sections/LegalDocument.tsx`.
 
 - **Titolare**: `dataController` (`content.shared.ts`). Come recapito postale
   vale l'indirizzo della Dimora (scelta del cliente, 23 dicembre 2026). Il
-  nome è ancora `undefined`: le pagine sono online con un segnaposto
-  evidenziato (scelta del cliente, 23 dicembre 2026), da sostituire appena
-  arriva.
+  codice fiscale **non va pubblicato**: il GDPR non lo richiede.
 - **Nessun banner cookie, per scelta**: il sito non installa cookie propri e
   non ha statistiche, e la mappa Google si carica solo al clic
   (`components/ui/MapEmbed.tsx`, scelta non salvata). Aggiungere analytics,

@@ -90,9 +90,9 @@ export const legalRoutes = [
 export type LegalPageId = (typeof legalRoutes)[number]["id"];
 
 // Titolare del trattamento. Con un campo `undefined` le pagine legali
-// mostrano un segnaposto evidenziato: non pubblicare finché è così.
+// mostrano un segnaposto evidenziato. Il codice fiscale non va pubblicato.
 export const dataController: { name: string | undefined; postalAddress: string | undefined; email: string } = {
-  name: undefined,
+  name: "Domenico Giovannucci",
   postalAddress: siteConfigShared.addressLine,
   email: siteConfigShared.email,
 };

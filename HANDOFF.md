@@ -420,9 +420,6 @@ Tutti i placeholder sono marcati con `TODO` in `src/lib/content.ts`.
     confermati dal cliente.
 11. **Privacy e cookie** (23 dicembre 2026): pagine create in italiano e
     inglese, mappa Google solo al clic, **pubblicate**. Mancano:
-    - **nome e cognome del titolare** (`dataController` in
-      `content.shared.ts`): online si vede il segnaposto;
-      l'indirizzo è quello della Dimora;
     - conferma dei 12 mesi di conservazione delle richieste, di chi legge
       l'email `info@` e di inLumine come manutentore (con accordo art. 28);
     - l'informativa da consegnare agli ospiti al check-in, citata nella
