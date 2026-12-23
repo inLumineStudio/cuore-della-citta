@@ -64,7 +64,7 @@ export function Footer({ locale }: FooterProps) {
             <a
               key={link.href}
               href={localizeHref(link.href, locale)}
-              className="relative inline-block text-sm text-cream/70 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-terracotta after:transition-all after:duration-300 after:content-[''] hover:text-cream hover:after:w-full"
+              className="relative w-fit text-sm text-cream/70 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-terracotta after:transition-all after:duration-300 after:content-[''] hover:text-cream hover:after:w-full"
             >
               {link.label}
             </a>
