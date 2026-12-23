@@ -88,7 +88,7 @@ export function Footer({ locale }: FooterProps) {
               rel="noopener noreferrer"
               className="font-medium text-cream hover:text-terracotta transition-colors"
             >
-              inLumine Studio
+              inLumine
             </a>
             .
           </p>

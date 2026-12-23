@@ -6,7 +6,7 @@ puntato a Vercel: record A `@` verso `216.198.79.1` e CNAME `www` verso
 Vercel, redirect 308 dal dominio senza www confermato, certificato SSL
 emesso). Email della struttura resta gestita separatamente su Aruba
 (record MX/mail/pop3/smtp invariati). Riferimento:
-preventivo inLumine Studio del 22 luglio 2026. Il sito è **uscito dalla
+preventivo inLumine del 22 luglio 2026. Il sito è **uscito dalla
 bozza** (`showFullNav = true`): tutte le route sono raggiungibili e
 cliccabili, non solo la homepage — si passa dalla Fase 1 (UI/UX) alla Fase 2
 (contenuti reali) del workflow concordato nel preventivo. Il sito è ora
@@ -79,7 +79,7 @@ routing reale (non single-page ad anchor):
 - **`/partner`** — Hero + **`Partners`**, con quattro partner reali: **Cafè
   Piazza Tresca** (tabaccheria & ricevitoria con bar colazioni, Sulmona,
   fascia 20% sulla colazione, scheda verso il suo profilo Facebook),
-  **inLumine Studio** (lo studio che ha realizzato il sito — consulenza web,
+  **inLumine** (lo studio che ha realizzato il sito — consulenza web,
   siti, eCommerce, identità digitale, design, fascia 10%, scheda verso
   inlumine.it) e, dal 1 agosto 2026, **White N'More** (camiceria uomo,
   Sulmona, fascia 20%, scheda verso il suo profilo Instagram) e
@@ -293,7 +293,7 @@ visivo della Hero del sito, non un design a parte.
   esplicita della cliente dopo che glielo avevo segnalato, per motivare la
   prenotazione da subito nonostante le trattative fossero ancora in corso.
   **Riallineato il 31 luglio 2026**: la sezione Partner del sito ha ora
-  quattro convenzioni reali (Cafè Piazza Tresca, inLumine Studio, White
+  quattro convenzioni reali (Cafè Piazza Tresca, inLumine, White
   N'More, Nerocaffè — vedi TODO 3), quindi chi scansiona il QR oggi trova
   contenuto vero dietro il tono generico "presso le migliori attività" della
   locandina, non più
@@ -330,7 +330,7 @@ Tutti i placeholder sono marcati con `TODO` in `src/lib/content.ts`.
 3. ~~**Contenuti delle sezioni ancora vuote**~~ — fatto per tutte. Partner
    ha ricevuto quattro partner reali: **Cafè Piazza Tresca** (tabaccheria &
    ricevitoria con bar colazioni, fascia 20% sulla colazione, 31 luglio
-   2026), **inLumine Studio** (lo studio che ha realizzato il sito, fascia
+   2026), **inLumine** (lo studio che ha realizzato il sito, fascia
    10%, 31 luglio 2026), **White N'More** (camiceria uomo, fascia 20%, 1
    agosto 2026, unico logo di partenza non professionale — un ritaglio di
    volantino anziché un file vettoriale, vedi `CLAUDE.md` § "I Nostri

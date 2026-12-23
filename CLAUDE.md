@@ -1,7 +1,7 @@
 # Dimora "Cuore della Città" — Sito Vetrina
 
 Sito vetrina per una casa vacanze nel centro storico. Realizzato da inLumine
-Studio su codice custom (nessun template), come da preventivo del 22 luglio
+su codice custom (nessun template), come da preventivo del 22 luglio
 2026. Vedi `HANDOFF.md` per lo stato attuale e i prossimi passi.
 
 > Questo progetto usa **Next.js 16**, che ha breaking change rilevanti rispetto
@@ -153,7 +153,7 @@ ScrollTrigger; qui è riprodotta in JS puro, senza dipendenze aggiuntive):
 
 Traduzione inglese prevista dal preventivo, implementata il 30 luglio 2026.
 **Nessuna libreria i18n** (niente `next-intl`): il cliente ha lasciato la
-scelta a inLumine Studio, e il pattern scelto — route groups per più root
+scelta a inLumine, e il pattern scelto — route groups per più root
 layout — è **documentato ufficialmente da Next.js stesso** per questo
 scenario (locale di default senza prefisso + locale secondaria con
 prefisso), verificato su `node_modules/next/dist/docs/` prima di deciderlo.
@@ -461,7 +461,7 @@ in cima con `behavior: "instant"`, che sovrascrive lo `scroll-behavior: smooth`
 globale — con lo scroll orizzontale la home è alta tre viewport e l'animazione
 morbida durerebbe secondi.
 
-Perché non copra la firma "Realizzato da inLumine Studio", l'ultima riga del
+Perché non copra la firma "Realizzato da inLumine", l'ultima riga del
 `Footer` **riserva spazio in fondo** (`pb-24 md:pb-6`) invece di nascondere il
 pulsante quando il footer entra in campo: in fondo alla pagina è proprio il
 momento in cui serve. Attenzione all'ordine delle utility: `py-6 pb-24` non
@@ -852,7 +852,7 @@ Terza sezione tra le quattro inizialmente vuote a uscire da quello stato: il
 30 luglio 2026 era ancora uno **stato vuoto onesto** al posto dei tre partner
 di fantasia che c'erano prima (`Trattoria del Borgo` e simili); il 31 luglio
 2026 ha ricevuto i primi due partner reali — **Cafè Piazza Tresca** (fascia
-20%) e **inLumine Studio** (fascia 10%, lo studio che ha realizzato il sito:
+20%) e **inLumine** (fascia 10%, lo studio che ha realizzato il sito:
 consulenza web, siti, eCommerce, identità digitale, design, condizioni
 dedicate agli ospiti della Dimora) — e in quell'occasione è stata
 ristrutturata da griglia piatta a **fasce di sconto** su richiesta del
@@ -912,7 +912,7 @@ dice esplicitamente che il 20% è sulla colazione, non sull'intero locale
   dentellati sulle aste sottili del carattere serif, poi ricomposto come PNG.
   Script usa-e-getta, non conservato nel repo (stesso approccio delle
   conversioni font, vedi § Font).
-- **Logo di inLumine Studio** (`public/images/partners/inlumine-studio.svg`):
+- **Logo di inLumine** (`public/images/partners/inlumine.svg`):
   copiato da `inlumine-logo-on-white.svg` nel repo di brand dell'agenzia
   (`inlumine/brand/`), **non** dalla variante `-on-black` inizialmente
   indicata — quella ha un badge nero pieno che avrebbe stonato allo stesso
@@ -1002,7 +1002,7 @@ dice esplicitamente che il 20% è sulla colazione, non sull'intero locale
   l'elemento, non lo stile). Cafè Piazza Tresca punta al proprio profilo
   Facebook, White N'More al proprio profilo Instagram (nessuno dei due ha un
   sito), Nerocaffè al proprio sito (realizzato in passato dallo stesso
-  studio), inLumine Studio al proprio sito (`inlumine.it`). Ristorante
+  studio), inLumine al proprio sito (`inlumine.it`). Ristorante
   Clemente e Cocco Pelletterie puntano ai propri profili Instagram **pur
   avendo un sito**: scelta esplicita del cliente (30 settembre 2026), le
   descrizioni restano comunque ricavate dai siti.

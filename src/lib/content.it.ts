@@ -456,13 +456,13 @@ export const partners: Partner[] = [
     websiteUrl: "https://www.facebook.com/ilfioccoconfetti",
   },
   {
-    name: "inLumine Studio",
+    name: "inLumine",
     category: "Consulenza Web & Design",
     tier: "10",
     description:
       "Consulenza web, creazione di siti e negozi online, identità digitale e design: condizioni dedicate a chi soggiorna alla Dimora.",
-    logoSrc: "/images/partners/inlumine-studio.svg",
-    logoAlt: "Logo di inLumine Studio",
+    logoSrc: "/images/partners/inlumine.svg",
+    logoAlt: "Logo di inLumine",
     websiteUrl: "https://www.inlumine.it",
   },
   {
