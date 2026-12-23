@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { navRoutes, showFullNav, siteUrl } from "@/lib/content.shared";
+import { legalRoutes, navRoutes, showFullNav, siteUrl } from "@/lib/content.shared";
 import { localizeHref, locales } from "@/lib/i18n";
 
 // Con `showFullNav = false` le altre route reindirizzano alla home (in
@@ -7,7 +7,11 @@ import { localizeHref, locales } from "@/lib/i18n";
 // Google pagine che rimandano altrove. Finché la bozza è così, la sitemap
 // contiene solo le due home.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = showFullNav ? navRoutes : navRoutes.filter((route) => route.id === "home");
+  const pages = showFullNav ? navRoutes : navRoutes.filter((route) => route.id === "home");
+  const routes = [
+    ...pages.map((route) => ({ href: route.href, priority: route.id === "home" ? 1 : 0.7 })),
+    ...legalRoutes.map((route) => ({ href: route.href, priority: 0.3 })),
+  ];
 
   return routes.flatMap((route) => {
     // "x-default" segnala ai motori di ricerca quale versione servire a chi
@@ -26,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return locales.map((locale) => ({
       url: new URL(localizeHref(route.href, locale), siteUrl).toString(),
       changeFrequency: "monthly" as const,
-      priority: route.id === "home" ? 1 : 0.7,
+      priority: route.priority,
       alternates: { languages },
     }));
   });

@@ -82,6 +82,37 @@ export const navRoutes = [
   { id: "partner", href: "/partner" },
 ] as const;
 
+// Pagine legali: fuori dalla nav, raggiungibili dal Footer.
+export const legalRoutes = [
+  { id: "privacy", href: "/privacy-policy" },
+  { id: "cookie", href: "/cookie-policy" },
+] as const;
+export type LegalPageId = (typeof legalRoutes)[number]["id"];
+
+// Titolare del trattamento. Con un campo `undefined` le pagine legali
+// mostrano un segnaposto evidenziato: non pubblicare finché è così.
+export const dataController: { name: string | undefined; postalAddress: string | undefined; email: string } = {
+  name: undefined,
+  postalAddress: siteConfigShared.addressLine,
+  email: siteConfigShared.email,
+};
+
+export type LegalSection = {
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+  links?: { label: string; href: string }[];
+  showController?: boolean;
+};
+
+export type LegalPage = {
+  title: string;
+  metaDescription: string;
+  intro: string;
+  updated: string;
+  sections: LegalSection[];
+};
+
 export type NavRouteId = (typeof navRoutes)[number]["id"];
 
 // Foto reale della camera, fornita dalla proprietaria il 5 agosto 2026

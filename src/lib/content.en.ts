@@ -16,6 +16,8 @@ import type {
   AmenityGroup,
   Faq,
   GalleryImage,
+  LegalPage,
+  LegalPageId,
   NavRouteId,
   PageHero,
   Partner,
@@ -533,4 +535,141 @@ export const ui = {
   notFoundTitle: "Page not found",
   notFoundMessage: "The page you're looking for doesn't exist or has been moved. Head back to the homepage to keep exploring the Dimora.",
   notFoundCta: "Back to homepage",
+  controllerNameLabel: "Full name",
+  controllerAddressLabel: "Address",
+  controllerEmailLabel: "Email",
+  controllerPhoneLabel: "Phone",
+  controllerNameMissing: "[TO BE COMPLETED: controller's full name]",
+  controllerAddressMissing: "[TO BE COMPLETED: controller's address]",
+  mapConsentText: "The map is provided by Google. Loading it sends Google your IP address, and Google may use cookies.",
+  mapConsentButton: "Show the map",
+  mapConsentPolicy: "Cookie Policy",
+};
+
+export const legalPages: Record<LegalPageId, LegalPage> = {
+  privacy: {
+    title: "Privacy Policy",
+    metaDescription:
+      "Privacy notice of Dimora Cuore della Città, a holiday home in Sulmona: which data we process, why, for how long and what your rights are.",
+    intro:
+      "This notice explains how we process the personal data of people who visit the website or contact us, under Article 13 of Regulation (EU) 2016/679 (GDPR).",
+    updated: "Last updated: 23 December 2026",
+    sections: [
+      {
+        title: "Data controller",
+        paragraphs: ["The data controller is whoever lets Dimora Cuore della Città."],
+        showController: true,
+      },
+      {
+        title: "Which data we process",
+        items: [
+          "Browsing data: IP address, date and time of the visit, requested page, browser and device type. The servers hosting the website record them automatically.",
+          "Data you send us: name, phone number, email address, stay dates and message content, when you call us or write to us on WhatsApp, by email or on Instagram.",
+        ],
+        paragraphs: ["The website has no contact forms, requires no registration and uses no analytics or profiling tools."],
+      },
+      {
+        title: "Why we use them and on what basis",
+        items: [
+          "Answering requests and managing bookings: pre-contractual steps and performance of the contract (Art. 6(1)(b)).",
+          "Running the website and protecting it from abuse: our legitimate interest (Art. 6(1)(f)).",
+          "Complying with legal obligations, including tax and public security rules connected with a stay (Art. 6(1)(c)). Information about the data collected on arrival is given at check-in.",
+          "Showing the Google map: your consent, given by pressing the map button (Art. 6(1)(a)).",
+        ],
+      },
+      {
+        title: "Do you have to provide them?",
+        paragraphs: [
+          "No. Without contact details, however, we cannot reply, and without the data required by law a stay is not possible.",
+        ],
+      },
+      {
+        title: "Who receives the data",
+        paragraphs: [
+          "Data are never sold or used for advertising. The parties listed below may process them where necessary. WhatsApp and Instagram (Meta) and Google also process data on their own behalf, as independent controllers, under their own privacy notices.",
+        ],
+        items: [
+          "Vercel Inc., which hosts the website.",
+          "Aruba S.p.A., which provides our email account.",
+          "inLumine, which maintains the website.",
+          "Public authorities and tax advisers, when the law requires it.",
+        ],
+        links: [
+          { label: "WhatsApp privacy policy", href: "https://www.whatsapp.com/legal/privacy-policy-eea" },
+          { label: "Instagram privacy policy", href: "https://privacycenter.instagram.com/policy" },
+          { label: "Google privacy policy", href: "https://policies.google.com/privacy?hl=en" },
+        ],
+      },
+      {
+        title: "Transfers outside the European Union",
+        paragraphs: [
+          "Vercel, Meta and Google may process data in the United States. Transfers rely on the EU-U.S. Data Privacy Framework (European Commission adequacy decision of 10 July 2023) or on the standard contractual clauses approved by the Commission.",
+        ],
+      },
+      {
+        title: "How long we keep them",
+        items: [
+          "Browsing data: for the technical period set by the hosting provider, unless needed to investigate an abuse.",
+          "Requests that do not become bookings: up to 12 months.",
+          "Data connected with a stay: for as long as tax and other applicable rules require.",
+        ],
+      },
+      {
+        title: "Your rights",
+        paragraphs: [
+          "At any time you can ask to access, correct or erase your data, restrict processing or receive your data, and you can object to processing based on legitimate interest. You can withdraw a consent, without affecting what was done before. Write to the controller's email address: we reply within one month.",
+          "We make no automated decisions. If you believe the processing breaks the law you can lodge a complaint with the Italian Data Protection Authority (Garante).",
+        ],
+        links: [{ label: "Garante website", href: "https://www.garanteprivacy.it" }],
+      },
+      {
+        title: "Cookies",
+        paragraphs: ["Information about cookies and the map is in the Cookie Policy."],
+        links: [{ label: "Read the Cookie Policy", href: "/cookie-policy" }],
+      },
+    ],
+  },
+  cookie: {
+    title: "Cookie Policy",
+    metaDescription:
+      "Cookie policy of Dimora Cuore della Città, a holiday home in Sulmona: no profiling cookies, and the Google map only loads if you ask for it.",
+    intro:
+      "Cookies are small files a website can store on your device. Here we explain what this website does, under Article 122 of the Italian Privacy Code and the Garante guidelines of 10 June 2021.",
+    updated: "Last updated: 23 December 2026",
+    sections: [
+      {
+        title: "What this website uses",
+        paragraphs: [
+          "The website sets no cookies of its own, does not use browser local storage and has no analytics or profiling tools. That is why it shows no banner.",
+        ],
+      },
+      {
+        title: "The Google map",
+        paragraphs: [
+          "On the Where We Are page the map does not load by itself: until you press \"Show the map\" no request is sent to Google. After the click Google receives your IP address and may use cookies and similar tools, under its own rules.",
+          "To withdraw your choice reload or leave the page: the map is disabled again. Any cookies already stored by Google can be deleted in your browser settings.",
+        ],
+        links: [
+          { label: "Google privacy policy", href: "https://policies.google.com/privacy?hl=en" },
+          { label: "How Google uses cookies", href: "https://policies.google.com/technologies/cookies?hl=en" },
+        ],
+      },
+      {
+        title: "Links to other websites",
+        paragraphs: [
+          "WhatsApp, Instagram, Facebook, Google Maps and our partners' websites only open if you click the link. From then on their own notices apply.",
+        ],
+      },
+      {
+        title: "How to manage cookies",
+        paragraphs: ["You can block or delete cookies in your browser settings."],
+      },
+      {
+        title: "Data controller",
+        paragraphs: ["To exercise your rights, write to the controller. Details are in the Privacy Policy."],
+        showController: true,
+        links: [{ label: "Read the Privacy Policy", href: "/privacy-policy" }],
+      },
+    ],
+  },
 };

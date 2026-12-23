@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { InstagramIcon, WhatsappIcon } from "@/components/ui/icons";
@@ -76,10 +77,23 @@ export function Footer({ locale }: FooterProps) {
       <Container className="border-t border-cream/10 pt-6 pb-24 text-xs md:pb-6">
         {content.photoCredits ? <p className="mb-4 text-cream/50">{content.photoCredits}</p> : null}
 
-        <p className="mb-2 flex flex-wrap gap-x-4 gap-y-1">
-          <span>CIN: {content.cin}</span>
-          <span>CIR: {content.cir}</span>
-        </p>
+        <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
+            <span>CIN: {content.cin}</span>
+            <span>CIR: {content.cir}</span>
+          </p>
+          <p className="flex gap-4">
+            {content.legalRoutes.map((route) => (
+              <Link
+                key={route.id}
+                href={localizeHref(route.href, locale)}
+                className="underline underline-offset-4 transition-colors hover:text-cream"
+              >
+                {content.legalPages[route.id].title}
+              </Link>
+            ))}
+          </p>
+        </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <p>

@@ -2,11 +2,12 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AbruzzoMap } from "@/components/ui/AbruzzoMap";
+import { MapEmbed } from "@/components/ui/MapEmbed";
 import { Reveal } from "@/components/ui/Reveal";
 import { InstagramIcon, WhatsappIcon } from "@/components/ui/icons";
 import { getContent } from "@/lib/content";
 import { mapsDirectionsHref, mapsEmbedSrc, telHref, whatsappHref } from "@/lib/contact";
-import type { Locale } from "@/lib/i18n";
+import { localizeHref, type Locale } from "@/lib/i18n";
 
 type LocationProps = {
   locale: Locale;
@@ -104,13 +105,14 @@ export function Location({ locale }: LocationProps) {
           </a>
         </Reveal>
 
-        <Reveal variant="scale" className="aspect-video w-full overflow-hidden rounded-sm">
-          <iframe
+        <Reveal variant="scale" className="h-72 w-full overflow-hidden rounded-sm sm:aspect-video sm:h-auto">
+          <MapEmbed
             src={mapsEmbedSrc()}
             title={`${ui.mapLabel}: ${addressLine}`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-full w-full border-0"
+            notice={ui.mapConsentText}
+            buttonLabel={ui.mapConsentButton}
+            policyHref={localizeHref("/cookie-policy", locale)}
+            policyLabel={ui.mapConsentPolicy}
           />
         </Reveal>
       </Container>

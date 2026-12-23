@@ -264,7 +264,7 @@ deve restare raggiungibile a ogni larghezza).
   nota a build-time, non serve `generateMetadata`. Ciascuno ha
   `alternates.languages: { "it-IT": ..., "en-US": ... }` e `openGraph.locale`
   corretto (`it_IT` / `en_US`).
-- `sitemap.ts` emette un entry per URL (24 in tutto, 12 route × 2 lingue),
+- `sitemap.ts` emette un entry per URL (16 in tutto, 6 sezioni più 2 pagine legali × 2 lingue),
   ciascuno con `alternates.languages` che punta alla coppia IT/EN.
 - Immagini OG: riusate le stesse foto (una foto non si traduce). Le pagine
   `en/la-dimora` ed `en/posizione` impostano `metadata.openGraph.images`
@@ -813,7 +813,8 @@ stradali"; infine a piena larghezza la mappa Google Maps vera.
   Google**, non più accanto all'elenco punti di interesse in alto: posizione
   scelta dal cliente, apre Google Maps con le indicazioni verso le coordinate
   esatte del segnaposto della scheda (`mapsDirectionsHref()` in `contact.ts`).
-- **Mappa Google** (`mapsEmbedSrc()` in `contact.ts`): un `<iframe>` a piena
+- **Mappa Google** (`mapsEmbedSrc()` in `contact.ts`), caricata **solo al clic**
+  (`MapEmbed`, dal 23 dicembre 2026: vedi § Privacy): un `<iframe>` a piena
   larghezza in fondo, generato dal **CID della scheda Google Business**
   (`googleBusinessCid` in `content.shared.ts`, dal 4 novembre 2026): mostra
   nome, valutazione e "Apri in Maps" invece del solo indirizzo. Il CID è la
@@ -1211,7 +1212,7 @@ sotto sul perché non ci si affida al merge automatico fra layout e pagina.
 | `apple-icon.png` (180px) | icona per la schermata home iOS |
 | `app/opengraph-image.jpg` (1200×630) + `.alt.txt` | preview social generica (la camera da letto), per le pagine senza foto dedicata |
 | `public/images/opengraph/<slug>.jpg` | preview dedicata per ognuna delle cinque sottopagine (la-dimora, galleria, servizi-comfort, posizione, partner), 1200×630 JPEG ritagliati da foto già in galleria — asset statici, non convenzione-file (vedi bug sotto) |
-| `sitemap.ts` | `/sitemap.xml`, 24 URL (12 route × 2 lingue) con `alternates.languages` (incluso `x-default`) per coppia. Senza `lastmod`: era la data di build, uguale per tutte le pagine, quindi falsa (Google ignora i `lastmod` non affidabili) |
+| `sitemap.ts` | `/sitemap.xml`, 16 URL (8 pagine × 2 lingue) con `alternates.languages` (incluso `x-default`) per coppia. Senza `lastmod`: era la data di build, uguale per tutte le pagine, quindi falsa (Google ignora i `lastmod` non affidabili) |
 | `robots.ts` | `/robots.txt`, che punta alla sitemap |
 
 `metadata` in ogni `layout.tsx` definisce `metadataBase` (obbligatorio:
@@ -1412,6 +1413,28 @@ pagina in entrambe le lingue. I valori stanno in `siteConfigShared.cin` e
   `066098CVP` c'è la **lettera `O`**, seguita da `191`: confermato dal cliente
   il 23 dicembre 2026. Non "correggerlo" in uno zero, anche se i CIR di altre
   strutture di Sulmona hanno solo cifre.
+
+## Privacy e Cookie Policy
+
+Aggiunte il 23 dicembre 2026: `/privacy-policy` e `/cookie-policy`, più le
+gemelle `/en/...`. Stanno in `legalRoutes` (`content.shared.ts`), fuori dalla
+nav: si raggiungono dal `Footer`. Non hanno Hero, quindi lo `StickyHeader` è
+sempre visibile. Il testo è in `legalPages` (`content.it.ts`/`content.en.ts`),
+reso da `components/sections/LegalDocument.tsx`.
+
+- **Titolare**: `dataController` (`content.shared.ts`). Come recapito postale
+  vale l'indirizzo della Dimora (scelta del cliente, 23 dicembre 2026). Il
+  nome è ancora `undefined`: le pagine sono online con un segnaposto
+  evidenziato (scelta del cliente, 23 dicembre 2026), da sostituire appena
+  arriva.
+- **Nessun banner cookie, per scelta**: il sito non installa cookie propri e
+  non ha statistiche, e la mappa Google si carica solo al clic
+  (`components/ui/MapEmbed.tsx`, scelta non salvata). Aggiungere analytics,
+  pixel, video incorporati o altri contenuti di terzi rompe questo
+  presupposto: servirebbe il consenso preventivo e vanno aggiornate le due
+  pagine.
+- Cambiando fornitori (hosting, email, manutentore) o tempi di conservazione
+  va aggiornata la privacy policy, compresa la data in `updated`.
 
 ## Contatti rapidi
 

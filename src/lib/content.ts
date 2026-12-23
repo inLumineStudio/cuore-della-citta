@@ -13,6 +13,7 @@ export type {
   AmenityItem,
   Faq,
   GalleryImage,
+  LegalPageId,
   NavRouteId,
   PageHero,
   Partner,

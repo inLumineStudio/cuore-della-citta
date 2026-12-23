@@ -6,6 +6,8 @@ import type {
   AmenityGroup,
   Faq,
   GalleryImage,
+  LegalPage,
+  LegalPageId,
   NavRouteId,
   PageHero,
   Partner,
@@ -526,4 +528,141 @@ export const ui = {
   notFoundTitle: "Pagina non trovata",
   notFoundMessage: "La pagina che cerchi non esiste o è stata spostata. Torna alla home per continuare a esplorare la Dimora.",
   notFoundCta: "Torna alla home",
+  controllerNameLabel: "Nome e cognome",
+  controllerAddressLabel: "Indirizzo",
+  controllerEmailLabel: "Email",
+  controllerPhoneLabel: "Telefono",
+  controllerNameMissing: "[DA COMPLETARE: nome e cognome del titolare]",
+  controllerAddressMissing: "[DA COMPLETARE: indirizzo del titolare]",
+  mapConsentText: "La mappa è di Google. Caricandola, Google riceve il tuo indirizzo IP e può usare cookie.",
+  mapConsentButton: "Mostra la mappa",
+  mapConsentPolicy: "Cookie Policy",
+};
+
+export const legalPages: Record<LegalPageId, LegalPage> = {
+  privacy: {
+    title: "Privacy Policy",
+    metaDescription:
+      "Informativa privacy della Dimora Cuore della Città, casa vacanze a Sulmona: quali dati trattiamo, perché, per quanto tempo e quali sono i tuoi diritti.",
+    intro:
+      "Questa informativa spiega come trattiamo i dati personali di chi visita il sito o ci contatta, ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR).",
+    updated: "Ultimo aggiornamento: 23 dicembre 2026",
+    sections: [
+      {
+        title: "Titolare del trattamento",
+        paragraphs: ["Il titolare del trattamento è chi concede in locazione la Dimora Cuore della Città."],
+        showController: true,
+      },
+      {
+        title: "Quali dati trattiamo",
+        items: [
+          "Dati di navigazione: indirizzo IP, data e ora della visita, pagina richiesta, tipo di browser e di dispositivo. Li registrano automaticamente i server che ospitano il sito.",
+          "Dati che ci invii tu: nome, numero di telefono, indirizzo email, date del soggiorno e contenuto del messaggio, quando ci chiami o ci scrivi su WhatsApp, via email o su Instagram.",
+        ],
+        paragraphs: ["Il sito non ha moduli di contatto, non richiede registrazione e non usa strumenti di statistica o di profilazione."],
+      },
+      {
+        title: "Perché li usiamo e su quale base",
+        items: [
+          "Rispondere alle richieste e gestire le prenotazioni: misure precontrattuali ed esecuzione del contratto (art. 6, par. 1, lett. b).",
+          "Far funzionare il sito e proteggerlo da abusi: nostro legittimo interesse (art. 6, par. 1, lett. f).",
+          "Adempiere agli obblighi di legge, compresi quelli fiscali e di pubblica sicurezza legati al soggiorno (art. 6, par. 1, lett. c). Per i dati raccolti all'arrivo ricevi le informazioni al momento del check-in.",
+          "Mostrare la mappa di Google: il tuo consenso, che dai premendo il pulsante della mappa (art. 6, par. 1, lett. a).",
+        ],
+      },
+      {
+        title: "Devi fornirli per forza?",
+        paragraphs: [
+          "No. Senza un recapito, però, non possiamo risponderti, e senza i dati richiesti dalla legge non è possibile soggiornare.",
+        ],
+      },
+      {
+        title: "Chi riceve i dati",
+        paragraphs: [
+          "I dati non vengono venduti né usati per pubblicità. Possono trattarli, per quanto necessario, i soggetti elencati qui sotto. WhatsApp e Instagram (Meta) e Google trattano i dati anche per conto proprio, come titolari autonomi, secondo le rispettive informative.",
+        ],
+        items: [
+          "Vercel Inc., che ospita il sito.",
+          "Aruba S.p.A., che gestisce la nostra casella email.",
+          "inLumine, che cura la manutenzione tecnica del sito.",
+          "Autorità pubbliche e consulenti fiscali, quando la legge lo richiede.",
+        ],
+        links: [
+          { label: "Informativa di WhatsApp", href: "https://www.whatsapp.com/legal/privacy-policy-eea" },
+          { label: "Informativa di Instagram", href: "https://privacycenter.instagram.com/policy" },
+          { label: "Informativa di Google", href: "https://policies.google.com/privacy?hl=it" },
+        ],
+      },
+      {
+        title: "Trasferimenti fuori dall'Unione Europea",
+        paragraphs: [
+          "Vercel, Meta e Google possono trattare dati negli Stati Uniti. Il trasferimento si basa sull'EU-U.S. Data Privacy Framework (decisione di adeguatezza della Commissione europea del 10 luglio 2023) o sulle clausole contrattuali standard approvate dalla Commissione.",
+        ],
+      },
+      {
+        title: "Per quanto tempo li conserviamo",
+        items: [
+          "Dati di navigazione: per il tempo tecnico stabilito dal fornitore di hosting, salvo che servano ad accertare un abuso.",
+          "Richieste che non diventano prenotazioni: fino a 12 mesi.",
+          "Dati legati a un soggiorno: per il tempo richiesto dalle norme fiscali e dalle altre norme applicabili.",
+        ],
+      },
+      {
+        title: "I tuoi diritti",
+        paragraphs: [
+          "Puoi chiedere in ogni momento l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, oppure opporti al trattamento basato sul legittimo interesse. Puoi revocare un consenso, senza effetti su quanto fatto prima. Scrivi all'email del titolare: rispondiamo entro un mese.",
+          "Non prendiamo decisioni automatizzate. Se ritieni che il trattamento violi la legge puoi presentare reclamo al Garante per la protezione dei dati personali.",
+        ],
+        links: [{ label: "Sito del Garante", href: "https://www.garanteprivacy.it" }],
+      },
+      {
+        title: "Cookie",
+        paragraphs: ["Le informazioni su cookie e mappa sono nella Cookie Policy."],
+        links: [{ label: "Leggi la Cookie Policy", href: "/cookie-policy" }],
+      },
+    ],
+  },
+  cookie: {
+    title: "Cookie Policy",
+    metaDescription:
+      "Cookie policy della Dimora Cuore della Città, casa vacanze a Sulmona: nessun cookie di profilazione e la mappa di Google si carica solo se lo chiedi tu.",
+    intro:
+      "I cookie sono piccoli file che un sito può salvare sul tuo dispositivo. Qui spieghiamo cosa fa questo sito, secondo l'art. 122 del Codice privacy e le linee guida del Garante del 10 giugno 2021.",
+    updated: "Ultimo aggiornamento: 23 dicembre 2026",
+    sections: [
+      {
+        title: "Cosa usa questo sito",
+        paragraphs: [
+          "Il sito non installa cookie propri, non usa la memoria locale del browser e non ha strumenti di statistica o di profilazione. Per questo non mostra un banner.",
+        ],
+      },
+      {
+        title: "La mappa di Google",
+        paragraphs: [
+          "Nella pagina Dove ci Troviamo la mappa non si carica da sola: finché non premi \"Mostra la mappa\" non parte nessuna richiesta a Google. Dopo il clic Google riceve il tuo indirizzo IP e può usare cookie e strumenti simili, secondo le proprie regole.",
+          "Per revocare la scelta ricarica o lascia la pagina: la mappa torna disattivata. I cookie eventualmente già salvati da Google si cancellano dalle impostazioni del browser.",
+        ],
+        links: [
+          { label: "Informativa di Google", href: "https://policies.google.com/privacy?hl=it" },
+          { label: "Come Google usa i cookie", href: "https://policies.google.com/technologies/cookies?hl=it" },
+        ],
+      },
+      {
+        title: "Link verso altri siti",
+        paragraphs: [
+          "WhatsApp, Instagram, Facebook, Google Maps e i siti dei nostri partner si aprono solo se clicchi sul link. Da quel momento valgono le loro informative.",
+        ],
+      },
+      {
+        title: "Come gestire i cookie",
+        paragraphs: ["Puoi bloccare o cancellare i cookie dalle impostazioni del tuo browser."],
+      },
+      {
+        title: "Titolare del trattamento",
+        paragraphs: ["Per esercitare i tuoi diritti scrivi al titolare. I dettagli sono nella Privacy Policy."],
+        showController: true,
+        links: [{ label: "Leggi la Privacy Policy", href: "/privacy-policy" }],
+      },
+    ],
+  },
 };

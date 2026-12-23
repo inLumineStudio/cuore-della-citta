@@ -418,12 +418,15 @@ Tutti i placeholder sono marcati con `TODO` in `src/lib/content.ts`.
 10. ~~**CIN e CIR**~~ - fatto il 23 dicembre 2026: nel footer di ogni pagina.
     CIN `IT066098C2AFGIJ8QS` e CIR `066098CVPO191` (con la lettera O)
     confermati dal cliente.
-11. **Privacy e cookie, da fare**: il sito non ha né privacy policy né
-    cookie policy. Serve l'informativa privacy (log dell'hosting Vercel,
-    contatti, Google Maps). Il sito non usa cookie propri né statistiche; la
-    sola mappa Google incorporata in `/posizione` contatta Google senza
-    consenso. Proposta: caricarla solo al click, così non serve un banner.
-    Servono nome e recapito del titolare del trattamento.
+11. **Privacy e cookie** (23 dicembre 2026): pagine create in italiano e
+    inglese, mappa Google solo al clic, **pubblicate**. Mancano:
+    - **nome e cognome del titolare** (`dataController` in
+      `content.shared.ts`): online si vede il segnaposto;
+      l'indirizzo è quello della Dimora;
+    - conferma dei 12 mesi di conservazione delle richieste, di chi legge
+      l'email `info@` e di inLumine come manutentore (con accordo art. 28);
+    - l'informativa da consegnare agli ospiti al check-in, citata nella
+      privacy policy e non ancora scritta.
 
 ## Come continuare a lavorarci
 
