@@ -15,6 +15,10 @@ export const siteConfigShared = {
   email: "info@dimoracuoredellacitta.it",
   instagramUrl: "https://www.instagram.com/dimoracuoredellacitta",
   addressLine: "Via Panfilo Scudieri, 1, 67039 Sulmona AQ",
+  // Codici di legge (nazionale e regionale): vanno mostrati su ogni pagina e
+  // non si traducono. Nel CIR dopo "CVP" c'è la lettera O, non uno zero.
+  cin: "IT066098C2AFGIJ8QS",
+  cir: "066098CVPO191",
 } as const;
 
 // Stesso indirizzo di `siteConfigShared.addressLine`, scomposto nei campi

@@ -1398,6 +1398,21 @@ reception).
   `instagram.com/dimoracuoredellacitta` (la proprietaria aveva comunicato
   il link sbagliato la prima volta).
 
+## CIN e CIR nel footer
+
+Aggiunti il 23 dicembre 2026 nell'ultima fascia del `Footer`, quindi su ogni
+pagina in entrambe le lingue. I valori stanno in `siteConfigShared.cin` e
+`.cir` (`content.shared.ts`): `IT066098C2AFGIJ8QS` e `066098CVPO191`.
+
+- Il **CIN** è obbligatorio per legge (art. 13-ter DL 145/2023) anche per la
+  locazione turistica non imprenditoriale: va in ogni annuncio, sito
+  compreso, e all'esterno dello stabile. **Non va tolto** dal footer in un
+  redesign.
+- Il **CIR** è il codice regionale (L.R. Abruzzo 10/2023, art. 69). Dopo
+  `066098CVP` c'è la **lettera `O`**, seguita da `191`: confermato dal cliente
+  il 23 dicembre 2026. Non "correggerlo" in uno zero, anche se i CIR di altre
+  strutture di Sulmona hanno solo cifre.
+
 ## Contatti rapidi
 
 `src/lib/contact.ts` genera i link `tel:` e `https://wa.me/...` a partire dai

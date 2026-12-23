@@ -415,6 +415,16 @@ Tutti i placeholder sono marcati con `TODO` in `src/lib/content.ts`.
    inglese), **confermata sufficiente dalla proprietaria il 30 luglio 2026**
    invece di un'attribuzione per singola foto.
 
+10. ~~**CIN e CIR**~~ - fatto il 23 dicembre 2026: nel footer di ogni pagina.
+    CIN `IT066098C2AFGIJ8QS` e CIR `066098CVPO191` (con la lettera O)
+    confermati dal cliente.
+11. **Privacy e cookie, da fare**: il sito non ha né privacy policy né
+    cookie policy. Serve l'informativa privacy (log dell'hosting Vercel,
+    contatti, Google Maps). Il sito non usa cookie propri né statistiche; la
+    sola mappa Google incorporata in `/posizione` contatta Google senza
+    consenso. Proposta: caricarla solo al click, così non serve un banner.
+    Servono nome e recapito del titolare del trattamento.
+
 ## Come continuare a lavorarci
 
 ```bash
