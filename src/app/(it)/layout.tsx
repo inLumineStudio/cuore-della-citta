@@ -13,10 +13,6 @@ const content = getContent("it");
 // Tenuto sotto i ~60 caratteri: oltre, Google tronca il titolo in SERP.
 const homeTitle = `Dimora ${content.name} | ${content.metaTitleSuffix}`;
 
-// Rigenera le pagine statiche una volta al giorno: l'anno nel Footer si
-// aggiorna da solo, senza una nuova pubblicazione.
-export const revalidate = 86400;
-
 export const metadata: Metadata = {
   // Serve a rendere assoluti gli URL di Open Graph e i canonical: senza,
   // Next emette percorsi relativi che i social non sanno risolvere.

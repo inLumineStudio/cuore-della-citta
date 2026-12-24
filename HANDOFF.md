@@ -222,6 +222,8 @@ raggiungibili da tastiera, testo di La Dimora troppo largo, griglia partner
 stretta su tablet, Hero sui telefoni in orizzontale, anno del footer. Next.js
 da 16.2.11 a 16.5.3 e `sharp` a 0.35.6 (`npm audit`: zero vulnerabilità).
 Non provato su Safari né su telefoni veri.
+Il 24 dicembre corretta la barra che restava aperta in cima alla home:
+colpa della rigenerazione giornaliera aggiunta il giorno prima, tolta.
 
 > Il cliente ha chiesto di **potenziare la SEO ogni volta che si aggiungono
 > contenuti nuovi**, senza bisogno di richiederlo esplicitamente ogni volta

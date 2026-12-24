@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { CurrentYear } from "@/components/ui/CurrentYear";
 import { InstagramIcon, WhatsappIcon } from "@/components/ui/icons";
 import { getContent } from "@/lib/content";
 import { telHref, whatsappHref } from "@/lib/contact";
@@ -97,7 +98,7 @@ export function Footer({ locale }: FooterProps) {
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {content.fullName}. {content.ui.allRightsReserved}
+            © <CurrentYear buildYear={new Date().getFullYear()} /> {content.fullName}. {content.ui.allRightsReserved}
           </p>
           <p>
             {content.ui.madeBy}{" "}

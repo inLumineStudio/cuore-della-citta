@@ -1489,8 +1489,12 @@ nome del profilo WhatsApp Business della proprietaria. Nessun parametro di
   `div` interno, un `max-w-*` passato via `className` non vince.
 - Variante Tailwind `short:` (`globals.css`, altezza fino a 480px): telefoni in
   orizzontale, usata nella Hero.
-- I due root layout hanno `revalidate = 86400`: le pagine statiche si
-  rigenerano una volta al giorno, così l'anno nel footer si aggiorna da solo.
+- **Niente `revalidate` nei layout o nelle pagine** (provato il 23 dicembre
+  2026, tolto il 24): quando Vercel rigenera la home, `usePathname()` vale
+  `/index` invece di `/`. Lo `StickyHeader` non riconosceva la Hero e restava
+  aperto in cima alla pagina, e lo switch lingua puntava a `/en/index` (404).
+  In locale e subito dopo la pubblicazione non si vede. L'anno nel footer si
+  aggiorna nel browser con `components/ui/CurrentYear.tsx`.
 
 - Componenti server di default; `"use client"` solo dove serve interattività
   (`StickyHeader` per il menu mobile e lo scroll-detection, `Hero` per il
